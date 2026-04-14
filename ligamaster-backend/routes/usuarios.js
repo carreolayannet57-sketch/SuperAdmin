@@ -1,25 +1,24 @@
 const express = require('express');
 const router = express.Router();
-const usuariosController = require('../controllers/usuariosController');
 
-// Ruta para obtener todos los usuarios
-router.get('/', usuariosController.getUsuarios);
+// Ruta de prueba
+router.get('/', (req, res) => {
+  res.json({ mensaje: "Ruta de usuarios funcionando" });
+});
 
-// Ruta para obtener un usuario por ID
-router.get('/:id', usuariosController.getUsuarioById);
+// Ruta POST para registrar usuario
+router.post('/', (req, res) => {
+  const { nombre, email, password } = req.body;
+
+  if (!nombre || !email || !password) {
+    return res.status(400).json({ error: "Todos los campos son obligatorios" });
+  }
+
+  // Simulación de registro exitoso
+  res.status(201).json({
+    mensaje: "Usuario registrado correctamente",
+    usuario: { nombre, email, password }
+  });
+});
 
 module.exports = router;
-
-router.post('/', async (req, res) => {
-  const { nombre, correo } = req.body;
-  try {
-    const result = await pool.query(
-      "INSERT INTO usuarios (nombre, correo) VALUES ($1, $2) RETURNING *",
-      [nombre, correo]
-    );
-    res.json(result.rows[0]);
-  } catch (err) {
-    console.error(err);
-    res.status(500).send("Error al insertar usuario");
-  }
-});

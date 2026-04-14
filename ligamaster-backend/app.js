@@ -1,18 +1,18 @@
 const express = require('express');
+const cors = require('cors');
 const app = express();
+
+app.use(cors());              // Permite peticiones desde el frontend
+app.use(express.json());      // Permite leer JSON en las peticiones
+
+// Importar rutas
 const usuariosRoutes = require('./routes/usuarios');
-
-app.use(express.json());
-
-// Ruta principal
-app.get('/', (req, res) => {
-  res.send('Servidor funcionando correctamente');
-});
-
-// Rutas de usuarios
 app.use('/usuarios', usuariosRoutes);
 
-const PORT = 3000;
-app.listen(PORT, () => {
-  console.log(`Servidor corriendo en http://localhost:${PORT}`);
+const authRoutes = require('./routes/authRoutes'); // nombre consistente
+app.use('/auth', authRoutes);
+
+// Levantar servidor
+app.listen(3000, () => {
+  console.log('Servidor corriendo en puerto 3000');
 });
