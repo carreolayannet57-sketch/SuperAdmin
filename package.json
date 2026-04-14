@@ -1,0 +1,13 @@
+{
+  "name": "ligamaster",
+  "version": "1.0.0",
+  "description": "LigaMaster - Full Stack Application",
+  "scripts": {
+    "install:all": "npm install --prefix ligamaster-backend && npm install --prefix ligamaster-fronted",
+    "dev:backend": "npm start --prefix ligamaster-backend",
+    "dev:frontend": "npm run dev --prefix ligamaster-fronted",
+    "build:frontend": "npm run build --prefix ligamaster-fronted",
+    "build": "npm run build:frontend",
+    "preview:frontend": "npm run preview --prefix ligamaster-fronted"
+  }
+}

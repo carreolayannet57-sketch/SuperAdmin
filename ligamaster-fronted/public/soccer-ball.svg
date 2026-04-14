@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280">
+  <defs>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FFA500;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF8C00;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="ballGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFE4B5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#DAA520;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Estrellas alrededor -->
+  <g fill="#FFD700" opacity="0.8">
+    <!-- Estrella superior -->
+    <polygon points="100,10 105,25 122,25 110,35 115,50 100,40 85,50 90,35 78,25 95,25"/>
+    <!-- Estrellas laterales -->
+    <polygon points="30,80 33,90 45,90 37,97 40,107 30,100 20,107 23,97 15,90 27,90" opacity="0.6"/>
+    <polygon points="170,80 173,90 185,90 177,97 180,107 170,100 160,107 163,97 155,90 167,90" opacity="0.6"/>
+    <polygon points="40,140 42,148 52,148 46,153 48,161 40,156 32,161 34,153 28,148 38,148" opacity="0.5"/>
+    <polygon points="160,140 162,148 172,148 166,153 168,161 160,156 152,161 154,153 148,148 158,148" opacity="0.5"/>
+  </g>
+
+  <!-- Base del trofeo -->
+  <rect x="50" y="220" width="100" height="25" fill="#1a1a1a" rx="2"/>
+  <rect x="55" y="215" width="90" height="8" fill="#DAA520"/>
+
+  <!-- Mango/soporte del trofeo -->
+  <path d="M 70 210 Q 60 180 65 150 Q 70 130 100 120 Q 130 130 135 150 Q 140 180 130 210" fill="url(#goldGradient)" stroke="#8B6914" stroke-width="2"/>
+
+  <!-- Cuerpo del trofeo (copa) -->
+  <ellipse cx="100" cy="140" rx="45" ry="35" fill="url(#goldGradient)" stroke="#8B6914" stroke-width="2"/>
+  <path d="M 60 140 Q 55 165 75 180 Q 100 190 125 180 Q 145 165 140 140" fill="url(#goldGradient)" stroke="#8B6914" stroke-width="2" opacity="0.9"/>
+
+  <!-- Balón de fútbol (en la parte superior) -->
+  <circle cx="100" cy="80" r="35" fill="url(#ballGradient)" stroke="#000" stroke-width="1.5"/>
+  
+  <!-- Pentágonos negros del balón -->
+  <g fill="black">
+    <polygon points="100,55 108,60 106,72 94,72 92,60"/>
+    <polygon points="75,70 82,68 85,80 78,85 72,82"/>
+    <polygon points="125,70 135,72 138,82 130,85 120,80"/>
+    <polygon points="80,90 72,90 75,102 92,105 100,95"/>
+    <polygon points="120,90 128,90 128,102 108,105 100,95"/>
+  </g>
+
+  <!-- Hexágonos del balón -->
+  <g fill="none" stroke="black" stroke-width="0.8">
+    <polygon points="100,65 108,70 113,80 108,90 100,95 92,90 87,80 92,70"/>
+  </g>
+
+  <!-- Brillo del trofeo -->
+  <ellipse cx="85" cy="155" rx="8" ry="15" fill="white" opacity="0.3"/>
+  <ellipse cx="100" cy="100" rx="10" ry="12" fill="white" opacity="0.2"/>
+</svg>
